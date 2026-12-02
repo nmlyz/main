@@ -1,158 +1,218 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <title>roa-official</title>
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <meta content="" name="keywords">
-  <meta content="" name="description">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nmlyz Tools — 作ったツールまとめ</title>
+<meta name="description" content="nmlyz が作った Web ツール・アプリのまとめページ。各ツールへ直リンクで飛べます。">
+<link href="img/favicon.png" rel="icon">
+<link href="img/apple-touch-icon.png" rel="apple-touch-icon">
+<style>
+:root{
+  --bg:#0b0e14; --bg2:#11151f; --card:#161b28; --card2:#1c2333;
+  --text:#eef1f6; --muted:#9aa5b8; --line:#262e42;
+  --accent:#5b8cff; --accent2:#9a6bff; --good:#37c978;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(1100px 500px at 85% -10%,rgba(91,140,255,.20),transparent 60%),radial-gradient(900px 480px at -10% 0%,rgba(154,107,255,.16),transparent 55%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px 64px}
 
-  <!-- Favicons -->
-  <link href="img/favicon.png" rel="icon">
-  <link href="img/apple-touch-icon.png" rel="apple-touch-icon">
+/* header */
+header{padding:44px 0 8px;text-align:center}
+.logo{width:74px;height:74px;margin:0 auto 16px;border-radius:22px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;letter-spacing:.02em;box-shadow:0 12px 32px rgba(91,140,255,.35)}
+h1{font-size:clamp(28px,5.4vw,42px);font-weight:800;letter-spacing:.01em}
+.sub{color:var(--muted);margin-top:10px;font-size:15px;line-height:1.7}
+.ver{display:inline-block;margin-top:14px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:12px;background:var(--bg2)}
+.links{margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.links a{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-size:13.5px;font-weight:600;transition:.15s}
+.links a:hover{border-color:var(--accent);transform:translateY(-1px)}
+.links a.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;color:#fff}
 
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Oswald:400,300,700|EB+Garamond" rel="stylesheet">
+/* search + filter */
+.tools-bar{margin:34px 0 18px;display:flex;flex-direction:column;gap:14px}
+.search{position:relative}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.55}
+.search input{width:100%;padding:14px 16px 14px 44px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:16px;outline:none}
+.search input:focus{border-color:var(--accent)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:.15s}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.count{color:var(--muted);font-size:13px}
 
-  <!-- Bootstrap CSS File -->
-  <link href="lib/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:var(--radius);background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);text-decoration:none;transition:.16s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.card .ic{width:52px;height:52px;border-radius:15px;display:flex;align-items:center;justify-content:center;background:rgba(91,140,255,.13)}
+.card h2{font-size:19px;font-weight:750;line-height:1.35}
+.card p{color:var(--muted);font-size:14px;line-height:1.65;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11.5px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--muted);border:1px solid var(--line)}
+.open{display:flex;align-items:center;gap:6px;color:var(--accent);font-weight:700;font-size:14px;margin-top:2px}
+.card .repo{position:absolute;top:16px;right:16px;color:var(--muted);opacity:.75}
+.card .repo:hover{color:var(--text);opacity:1}
+.empty{display:none;text-align:center;color:var(--muted);padding:36px 0;font-size:14.5px}
 
-  <!-- Libraries CSS Files -->
-  <link href="lib/font-awesome/css/font-awesome.min.css" rel="stylesheet">
+/* sections */
+section.block{margin-top:44px}
+section.block>h2{font-size:21px;font-weight:800;margin-bottom:6px}
+section.block>p{color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:16px}
+.mini-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.mini{display:flex;align-items:center;gap:12px;padding:15px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:650;font-size:14.5px;transition:.15s}
+.mini:hover{border-color:var(--accent);transform:translateY(-2px)}
+.mini span{color:var(--muted);font-weight:500;font-size:12.5px;display:block;margin-top:2px}
+button.mini{cursor:pointer;color:var(--text);font-family:inherit;text-align:left;width:100%}
+#ipResult{color:var(--good);font-size:13px;font-weight:600}
 
-  <!-- Main Stylesheet File -->
-  <link href="css/style.css" rel="stylesheet">
+footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+footer nav{display:flex;gap:16px;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{color:var(--text)}
+@media (max-width:560px){ .grid{grid-template-columns:1fr} header{padding-top:32px} }
+</style>
 </head>
+<body>
+<div class="wrap">
 
-<body data-spy="scroll" data-offset="0" data-target="#theMenu">
+<header>
+  <div class="logo">n</div>
+  <h1>nmlyz Tools</h1>
+  <p class="sub">作った Web ツール・アプリのまとめ。<br>カードをタップすると、そのツールへ直リンクで飛べます。</p>
+  <span class="ver">Homepage v2.0 ・ 2026-12-02 更新</span>
+  <div class="links">
+    <a class="primary" href="https://github.com/nmlyz" target="_blank" rel="noopener">GitHub プロフィール</a>
+    <a href="https://discord.gg/RgvUjpcftP" target="_blank" rel="noopener">Discord サーバー</a>
+    <a href="news.html">お知らせ</a>
+  </div>
+</header>
 
-  <!-- Menu -->
-  <nav class="menu" id="theMenu">
-    <div class="menu-wrap">
-      <a href="index.html#home">Page Reload</a>
-      <i class="fa fa-times-circle menu-close"></i>
-      <a href="#home" class="smoothscroll">Home</a>
-      <a href="#about" class="smoothscroll">About</a>
-      <a href="#portfolio" class="smoothscroll">Update</a>
-      <a href="#"><i class="fa fa-facebook"></i></a>
-      <a href="#"><i class="fa fa-twitter"></i></a>
-      <a href="#"><i class="fa fa-dribbble"></i></a>
-      <a href="#"><i class="fa fa-envelope"></i></a>
-    </div>
+<div class="tools-bar">
+  <div class="search">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#eef1f6" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+    <input id="q" type="search" placeholder="ツールを検索（例：電車、ID、パズドラ）" autocomplete="off">
+  </div>
+  <div class="chips" id="chips">
+    <button class="chip on" data-cat="all">すべて</button>
+    <button class="chip" data-cat="life">生活・実用</button>
+    <button class="chip" data-cat="game">ゲーム</button>
+    <button class="chip" data-cat="stream">配信・Bot</button>
+  </div>
+  <div class="count" id="count"></div>
+</div>
 
-    <!-- Menu button -->
-    <div id="menuToggle"><i class="fa fa-bars"></i></div>
+<main class="grid" id="grid">
+
+  <a class="card" href="https://nmlyz.github.io/station-navi/" data-cat="life" data-kw="station navi 電車 通勤 時刻表 乗り換え オフライン 路線">
+    <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5b8cff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="13" rx="3"/><path d="M4 10h16M8 20l2-4m4 4l2-4"/><circle cx="8.5" cy="13.5" r=".6" fill="#5b8cff"/><circle cx="15.5" cy="13.5" r=".6" fill="#5b8cff"/></svg></span>
+    <h2>Station Navi</h2>
+    <p>全国対応のオフライン通勤ナビ。実時刻表ベースで「次に乗るべき電車・ホーム・行き先」を表示。電波がなくても使えます。</p>
+    <div class="tags"><span class="tag">生活・実用</span><span class="tag">PWA</span><span class="tag">オフライン</span></div>
+    <span class="open">開く <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+  </a>
+
+  <a class="card" href="https://nmlyz.github.io/id-vault/" data-cat="life" data-kw="id 保管庫 パスワード メモ 暗号化 vault したいこと">
+    <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#37c978" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6"/></svg></span>
+    <h2>ID保管庫</h2>
+    <p>サイトのID・クレカ・メモ・「したいこと」を1か所に集約。データは端末の中だけに暗号化して保存され、外に送信されません。</p>
+    <div class="tags"><span class="tag">生活・実用</span><span class="tag">暗号化</span><span class="tag">端末内のみ</span></div>
+    <span class="open">開く <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+  </a>
+
+  <a class="card" href="https://nmlyz.github.io/pad-team/" data-cat="game" data-kw="パズドラ puzzle dragons テンプレ 編成 ボックス 代用">
+    <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ff7a59" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.2"/><circle cx="16" cy="8" r="3.2"/><circle cx="8" cy="16" r="3.2"/><circle cx="16" cy="16" r="3.2"/></svg></span>
+    <h2>パズドラ テンプレ編成</h2>
+    <p>自分のボックスと人気テンプレを照合して、組める度・不足モンスター・代用候補と自動編成を表示します。</p>
+    <div class="tags"><span class="tag">ゲーム</span><span class="tag">パズドラ</span></div>
+    <span class="open">開く <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+  </a>
+
+  <a class="card" href="https://nmlyz.github.io/yw1m-editor/" data-cat="game" data-kw="妖怪ウォッチ yw1 セーブ エディタ yo-kai watch">
+    <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f5c542" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.4"/><path d="M12 3v3.5M12 17.5V21M3 12h3.5M17.5 12H21"/></svg></span>
+    <h2>妖怪ウォッチ1 セーブエディタ</h2>
+    <p>妖怪ウォッチ1のセーブデータをブラウザで編集できる Web 版エディタ。会員ランクとハートで機能が開放されます。</p>
+    <div class="tags"><span class="tag">ゲーム</span><span class="tag">セーブ編集</span></div>
+    <span class="open">開く <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+  </a>
+
+  <a class="card" href="https://nmlyz.github.io/tt_comment/" data-cat="stream" data-kw="tiktok live コメント ビューアー 配信 tt_comment">
+    <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e85d9e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg></span>
+    <h2>TikTok LIVE コメントビューアー</h2>
+    <p>TikTok LIVE のコメントをブラウザで流して見られるビューアー。配信者名を指定して開けます。</p>
+    <div class="tags"><span class="tag">配信</span><span class="tag">TikTok</span></div>
+    <span class="open">開く <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+  </a>
+
+  <a class="card" href="https://discord.com/oauth2/authorize?client_id=1300627133596434462&amp;permissions=8&amp;integration_type=0&amp;scope=bot" data-cat="stream" data-kw="roabot discord 音楽 bot roa">
+    <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7289da" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11.5"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/></svg></span>
+    <h2>RoaBot（Discord音楽Bot）</h2>
+    <p>Discord サーバーで使える音楽 Bot。リンクから自分のサーバーへ招待できます。サポートは Discord サーバーへ。</p>
+    <div class="tags"><span class="tag">Bot</span><span class="tag">Discord</span></div>
+    <span class="open">Botを招待 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+  </a>
+
+</main>
+<p class="empty" id="empty">見つかりませんでした。検索ワードを変えてみてください。</p>
+
+<section class="block">
+  <h2>リポジトリ・その他</h2>
+  <p>各ツールのソースコードは GitHub に公開しています。</p>
+  <div class="mini-grid">
+    <a class="mini" href="https://github.com/nmlyz/station-navi" target="_blank" rel="noopener"><div>station-navi<span>GitHub リポジトリ</span></div></a>
+    <a class="mini" href="https://github.com/nmlyz/id-vault" target="_blank" rel="noopener"><div>id-vault<span>GitHub リポジトリ</span></div></a>
+    <a class="mini" href="https://github.com/nmlyz/pad-team" target="_blank" rel="noopener"><div>pad-team<span>GitHub リポジトリ</span></div></a>
+    <a class="mini" href="https://github.com/nmlyz/yw1m-editor" target="_blank" rel="noopener"><div>yw1m-editor<span>GitHub リポジトリ</span></div></a>
+    <a class="mini" href="https://github.com/nmlyz/tt_comment" target="_blank" rel="noopener"><div>tt_comment<span>GitHub リポジトリ</span></div></a>
+    <button class="mini" id="ipBtn" type="button"><div>自分の IP を確認<span id="ipResult">タップで表示</span></div></button>
+  </div>
+</section>
+
+<footer>
+  <span>© nmlyz ・ Homepage v2.0</span>
+  <nav>
+    <a href="news.html">お知らせ</a>
+    <a href="privacy.html">プライバシーポリシー</a>
+    <a href="terms.html">利用規約</a>
+    <a href="https://github.com/nmlyz/main" target="_blank" rel="noopener">このページのソース</a>
   </nav>
+</footer>
 
-  <!-- =========== HEADER SECTION ========== -->
-  <section id="home" name="home"></section>
-  <div id="headerwrap">
-    <div class="container">
-      <br>
-      <div class="row">
-        <h1>Roa Official</h1>
-        <br>
-        <h3>discord専用の音楽botのサービスを再開いたしました!!</h3>
-        <br>
-        <h3>RoaBotはこちら↓</h3>
-          <p><a href="https://discord.com/oauth2/authorize?client_id=1300627133596434462&permissions=8&integration_type=0&scope=bot"><button type="button" class="btn btn-warnning">join server</button></a></p>
-        <br>
-        <div class="col-lg-6 col-lg-offset-3">
-        </div>
-      </div>
-    </div>
-    <!-- /container -->
-  </div>
-  <!-- /headerwrap -->
-
-  <!-- ========== ABOUT SECTION ========== -->
-  <section id="about" name="about"></section>
-  <div id="f">
-    <div class="container">
-      <div class="row">
-        <h3>このサイトについて</h3>
-        <a href="privacy.html">プライバシーポリシー</a><br>
-        <a href="terms.html">利用規約</a>
-        <p class="centered"><i class="icon icon-circle"></i><i class="icon icon-circle"></i><i class="icon icon-circle"></i></p>
-
-        <!-- INTRO INFORMATIO-->
-        <div class="col-lg-6 col-lg-offset-3">
-          <p> <br>
-          追加して欲しい機能などあればDMにご連絡下さい
-          <br>
-          </p>
-          <p>Twitter<a href="http://twitter.com/qr1x_">@xc2p_</a></p>
-          <p>discord serverはこちら↓</p>
-          <p><a href="https://discord.gg/RgvUjpcftP"><button type="button" class="btn btn-warnning">join server</button></a></p>
-          <body>
-            <button id="callApi">Get My IP</button>
-            <script>
-              document.getElementById('callApi').onclick = function() {
-                fetch('https://us-central1-nmlyz-428802.cloudfunctions.net/get_client_ip') // ここにCloud FunctionsのURLを挿入
-                  .then(response => response.text())
-                  .then(data => {
-                    alert(data);
-                  })
-                  .catch(error => {
-                    alert('Error: ' + error);
-                  });
-              };
-            </script>
-          </body>
-          
-          
-          
-        </div>
-      </div>
-    </div>
-    <!-- /container -->
-  </div>
-  <!-- /f -->
-
-  <!-- ========== CAROUSEL SECTION ========== -->
-  <section id="portfolio" name="portfolio"></section>
-  <div id="f">
-    <div class="container">
-      <div class="row centered">
-      <body>
-        <h3><br>
-        ✅NEWS LIST<br>
-        <br>
-        </h3>
-        <iframe src="news.html" style="background-color: #d3d3d3" width="350" height="400">
-        </iframe>
-      </body>
-        <!-- col-lg-8 -->
-      </div>
-      <!-- row -->
-    </div>
-    <!-- container -->
-  </div>
-  <!-- f -->
-  
-  <!-- ========== ABOUT SECTION ========== -->
-
-  <section id="about" name="about"></section>
-  <div id="f">
-    <div class="container">
-      <head>
-        <meta charset="utf-8" />
-        <script type="text/javascript" charset="UTF-8"></script>
-      </head>
-    </div>
-    <!-- /container  -->
-  </div>
-  <!-- /f -->
-
-
-  <!-- JavaScript Libraries -->
-  <script src="lib/jquery/jquery.min.js"></script>
-  <script src="lib/bootstrap/js/bootstrap.min.js"></script>
-  <script src="lib/php-mail-form/validate.js"></script>
-  <script src="lib/easing/easing.min.js"></script>
-
-  <!-- Template Main Javascript File -->
-  <script src="js/main.js"></script>
-
+</div>
+<script>
+(function(){
+  var q=document.getElementById('q'), grid=document.getElementById('grid'),
+      cards=[].slice.call(grid.querySelectorAll('.card')),
+      chips=[].slice.call(document.querySelectorAll('.chip')),
+      count=document.getElementById('count'), empty=document.getElementById('empty'),
+      cat='all';
+  function apply(){
+    var word=q.value.trim().toLowerCase(), n=0;
+    cards.forEach(function(c){
+      var okCat = cat==='all' || c.dataset.cat===cat;
+      var okWord = !word || (c.textContent+' '+c.dataset.kw).toLowerCase().indexOf(word)>=0;
+      var show = okCat && okWord;
+      c.style.display = show ? '' : 'none';
+      if(show) n++;
+    });
+    count.textContent = n + ' 件のツール';
+    empty.style.display = n ? 'none' : 'block';
+  }
+  q.addEventListener('input', apply);
+  chips.forEach(function(ch){ ch.addEventListener('click', function(){
+    chips.forEach(function(x){x.classList.remove('on')});
+    ch.classList.add('on'); cat=ch.dataset.cat; apply();
+  });});
+  apply();
+  document.getElementById('ipBtn').addEventListener('click', function(){
+    var el=document.getElementById('ipResult'); el.textContent='確認中…';
+    fetch('https://us-central1-nmlyz-428802.cloudfunctions.net/get_client_ip')
+      .then(function(r){return r.text()})
+      .then(function(t){ el.textContent=t; })
+      .catch(function(){ el.textContent='取得できませんでした'; });
+  });
+})();
+</script>
 </body>
 </html>
