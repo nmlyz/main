@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>nmlyz Tools — 作ったツールまとめ</title>
-<meta name="description" content="nmlyz が作った Web ツール・アプリのまとめページ。各ツールへ直リンクで飛べます。">
+<meta name="description" content="nmlyz が作った Web ツール・アプリのまとめページ。各ツールへ直リンクで飛べます。新しいツールは自動で追加されます。">
 <link href="img/favicon.png" rel="icon">
 <link href="img/apple-touch-icon.png" rel="apple-touch-icon">
 <style>
@@ -19,44 +19,37 @@ html{scroll-behavior:smooth}
 body{background:radial-gradient(1100px 500px at 85% -10%,rgba(91,140,255,.20),transparent 60%),radial-gradient(900px 480px at -10% 0%,rgba(154,107,255,.16),transparent 55%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .wrap{max-width:1060px;margin:0 auto;padding:0 18px 64px}
-
-/* header */
 header{padding:44px 0 8px;text-align:center}
-.logo{width:74px;height:74px;margin:0 auto 16px;border-radius:22px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;letter-spacing:.02em;box-shadow:0 12px 32px rgba(91,140,255,.35)}
-h1{font-size:clamp(28px,5.4vw,42px);font-weight:800;letter-spacing:.01em}
+.logo{width:74px;height:74px;margin:0 auto 16px;border-radius:22px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;box-shadow:0 12px 32px rgba(91,140,255,.35)}
+h1{font-size:clamp(28px,5.4vw,42px);font-weight:800}
 .sub{color:var(--muted);margin-top:10px;font-size:15px;line-height:1.7}
 .ver{display:inline-block;margin-top:14px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:12px;background:var(--bg2)}
 .links{margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .links a{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-size:13.5px;font-weight:600;transition:.15s}
 .links a:hover{border-color:var(--accent);transform:translateY(-1px)}
 .links a.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;color:#fff}
-
-/* search + filter */
 .tools-bar{margin:34px 0 18px;display:flex;flex-direction:column;gap:14px}
 .search{position:relative}
 .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.55}
 .search input{width:100%;padding:14px 16px 14px 44px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:16px;outline:none}
 .search input:focus{border-color:var(--accent)}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .chip{padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:.15s}
 .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.refresh{margin-left:auto;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.refresh:hover{border-color:var(--accent);color:var(--text)}
 .count{color:var(--muted);font-size:13px}
-
-/* cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 .card{display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:var(--radius);background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);text-decoration:none;transition:.16s;position:relative;overflow:hidden}
 .card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 14px 34px rgba(0,0,0,.35)}
-.card .ic{width:52px;height:52px;border-radius:15px;display:flex;align-items:center;justify-content:center;background:rgba(91,140,255,.13)}
+.card .ic{width:52px;height:52px;border-radius:15px;display:flex;align-items:center;justify-content:center}
 .card h2{font-size:19px;font-weight:750;line-height:1.35}
 .card p{color:var(--muted);font-size:14px;line-height:1.65;flex:1}
 .tags{display:flex;gap:6px;flex-wrap:wrap}
 .tag{font-size:11.5px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--muted);border:1px solid var(--line)}
 .open{display:flex;align-items:center;gap:6px;color:var(--accent);font-weight:700;font-size:14px;margin-top:2px}
-.card .repo{position:absolute;top:16px;right:16px;color:var(--muted);opacity:.75}
-.card .repo:hover{color:var(--text);opacity:1}
+.new-badge{position:absolute;top:14px;right:14px;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--good);color:#06280f}
 .empty{display:none;text-align:center;color:var(--muted);padding:36px 0;font-size:14.5px}
-
-/* sections */
 section.block{margin-top:44px}
 section.block>h2{font-size:21px;font-weight:800;margin-bottom:6px}
 section.block>p{color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:16px}
@@ -66,7 +59,6 @@ section.block>p{color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:
 .mini span{color:var(--muted);font-weight:500;font-size:12.5px;display:block;margin-top:2px}
 button.mini{cursor:pointer;color:var(--text);font-family:inherit;text-align:left;width:100%}
 #ipResult{color:var(--good);font-size:13px;font-weight:600}
-
 footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 footer nav{display:flex;gap:16px;flex-wrap:wrap}
 footer a{text-decoration:none}
@@ -80,8 +72,8 @@ footer a:hover{color:var(--text)}
 <header>
   <div class="logo">n</div>
   <h1>nmlyz Tools</h1>
-  <p class="sub">作った Web ツール・アプリのまとめ。<br>カードをタップすると、そのツールへ直リンクで飛べます。</p>
-  <span class="ver">Homepage v2.0 ・ 2026-12-02 更新</span>
+  <p class="sub">作った Web ツール・アプリのまとめ。<br>カードをタップすると、そのツールへ直リンクで飛べます。新しいツールは自動で追加されます。</p>
+  <span class="ver">Homepage v3.0 ・ 2026-12-02 更新</span>
   <div class="links">
     <a class="primary" href="https://github.com/nmlyz" target="_blank" rel="noopener">GitHub プロフィール</a>
     <a href="https://discord.gg/RgvUjpcftP" target="_blank" rel="noopener">Discord サーバー</a>
@@ -99,78 +91,25 @@ footer a:hover{color:var(--text)}
     <button class="chip" data-cat="life">生活・実用</button>
     <button class="chip" data-cat="game">ゲーム</button>
     <button class="chip" data-cat="stream">配信・Bot</button>
+    <button class="refresh" id="refreshBtn" type="button">最新の状態に更新</button>
   </div>
-  <div class="count" id="count"></div>
+  <div class="count" id="count">読み込み中…</div>
 </div>
 
-<main class="grid" id="grid">
-
-  <a class="card" href="https://nmlyz.github.io/station-navi/" data-cat="life" data-kw="station navi 電車 通勤 時刻表 乗り換え オフライン 路線">
-    <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5b8cff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="13" rx="3"/><path d="M4 10h16M8 20l2-4m4 4l2-4"/><circle cx="8.5" cy="13.5" r=".6" fill="#5b8cff"/><circle cx="15.5" cy="13.5" r=".6" fill="#5b8cff"/></svg></span>
-    <h2>Station Navi</h2>
-    <p>全国対応のオフライン通勤ナビ。実時刻表ベースで「次に乗るべき電車・ホーム・行き先」を表示。電波がなくても使えます。</p>
-    <div class="tags"><span class="tag">生活・実用</span><span class="tag">PWA</span><span class="tag">オフライン</span></div>
-    <span class="open">開く <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
-  </a>
-
-  <a class="card" href="https://nmlyz.github.io/id-vault/" data-cat="life" data-kw="id 保管庫 パスワード メモ 暗号化 vault したいこと">
-    <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#37c978" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6"/></svg></span>
-    <h2>ID保管庫</h2>
-    <p>サイトのID・クレカ・メモ・「したいこと」を1か所に集約。データは端末の中だけに暗号化して保存され、外に送信されません。</p>
-    <div class="tags"><span class="tag">生活・実用</span><span class="tag">暗号化</span><span class="tag">端末内のみ</span></div>
-    <span class="open">開く <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
-  </a>
-
-  <a class="card" href="https://nmlyz.github.io/pad-team/" data-cat="game" data-kw="パズドラ puzzle dragons テンプレ 編成 ボックス 代用">
-    <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ff7a59" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.2"/><circle cx="16" cy="8" r="3.2"/><circle cx="8" cy="16" r="3.2"/><circle cx="16" cy="16" r="3.2"/></svg></span>
-    <h2>パズドラ テンプレ編成</h2>
-    <p>自分のボックスと人気テンプレを照合して、組める度・不足モンスター・代用候補と自動編成を表示します。</p>
-    <div class="tags"><span class="tag">ゲーム</span><span class="tag">パズドラ</span></div>
-    <span class="open">開く <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
-  </a>
-
-  <a class="card" href="https://nmlyz.github.io/yw1m-editor/" data-cat="game" data-kw="妖怪ウォッチ yw1 セーブ エディタ yo-kai watch">
-    <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f5c542" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.4"/><path d="M12 3v3.5M12 17.5V21M3 12h3.5M17.5 12H21"/></svg></span>
-    <h2>妖怪ウォッチ1 セーブエディタ</h2>
-    <p>妖怪ウォッチ1のセーブデータをブラウザで編集できる Web 版エディタ。会員ランクとハートで機能が開放されます。</p>
-    <div class="tags"><span class="tag">ゲーム</span><span class="tag">セーブ編集</span></div>
-    <span class="open">開く <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
-  </a>
-
-  <a class="card" href="https://nmlyz.github.io/tt_comment/" data-cat="stream" data-kw="tiktok live コメント ビューアー 配信 tt_comment">
-    <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e85d9e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg></span>
-    <h2>TikTok LIVE コメントビューアー</h2>
-    <p>TikTok LIVE のコメントをブラウザで流して見られるビューアー。配信者名を指定して開けます。</p>
-    <div class="tags"><span class="tag">配信</span><span class="tag">TikTok</span></div>
-    <span class="open">開く <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
-  </a>
-
-  <a class="card" href="https://discord.com/oauth2/authorize?client_id=1300627133596434462&amp;permissions=8&amp;integration_type=0&amp;scope=bot" data-cat="stream" data-kw="roabot discord 音楽 bot roa">
-    <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7289da" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11.5"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/></svg></span>
-    <h2>RoaBot（Discord音楽Bot）</h2>
-    <p>Discord サーバーで使える音楽 Bot。リンクから自分のサーバーへ招待できます。サポートは Discord サーバーへ。</p>
-    <div class="tags"><span class="tag">Bot</span><span class="tag">Discord</span></div>
-    <span class="open">Botを招待 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
-  </a>
-
-</main>
+<main class="grid" id="grid"></main>
 <p class="empty" id="empty">見つかりませんでした。検索ワードを変えてみてください。</p>
 
 <section class="block">
-  <h2>リポジトリ・その他</h2>
-  <p>各ツールのソースコードは GitHub に公開しています。</p>
-  <div class="mini-grid">
-    <a class="mini" href="https://github.com/nmlyz/station-navi" target="_blank" rel="noopener"><div>station-navi<span>GitHub リポジトリ</span></div></a>
-    <a class="mini" href="https://github.com/nmlyz/id-vault" target="_blank" rel="noopener"><div>id-vault<span>GitHub リポジトリ</span></div></a>
-    <a class="mini" href="https://github.com/nmlyz/pad-team" target="_blank" rel="noopener"><div>pad-team<span>GitHub リポジトリ</span></div></a>
-    <a class="mini" href="https://github.com/nmlyz/yw1m-editor" target="_blank" rel="noopener"><div>yw1m-editor<span>GitHub リポジトリ</span></div></a>
-    <a class="mini" href="https://github.com/nmlyz/tt_comment" target="_blank" rel="noopener"><div>tt_comment<span>GitHub リポジトリ</span></div></a>
+  <h2>その他</h2>
+  <p>各ツールのソースコードは GitHub に公開しています。新しく作ったツールは、リポジトリに識別子（topic「nmlyz-tool」と tool.json）を付けると、このページへ自動で追加されます。</p>
+  <div class="mini-grid" id="repoGrid"></div>
+  <div class="mini-grid" style="margin-top:12px">
     <button class="mini" id="ipBtn" type="button"><div>自分の IP を確認<span id="ipResult">タップで表示</span></div></button>
   </div>
 </section>
 
 <footer>
-  <span>© nmlyz ・ Homepage v2.0</span>
+  <span>© nmlyz ・ Homepage v3.0</span>
   <nav>
     <a href="news.html">お知らせ</a>
     <a href="privacy.html">プライバシーポリシー</a>
@@ -182,36 +121,126 @@ footer a:hover{color:var(--text)}
 </div>
 <script>
 (function(){
-  var q=document.getElementById('q'), grid=document.getElementById('grid'),
-      cards=[].slice.call(grid.querySelectorAll('.card')),
-      chips=[].slice.call(document.querySelectorAll('.chip')),
-      count=document.getElementById('count'), empty=document.getElementById('empty'),
-      cat='all';
-  function apply(){
-    var word=q.value.trim().toLowerCase(), n=0;
-    cards.forEach(function(c){
-      var okCat = cat==='all' || c.dataset.cat===cat;
-      var okWord = !word || (c.textContent+' '+c.dataset.kw).toLowerCase().indexOf(word)>=0;
-      var show = okCat && okWord;
-      c.style.display = show ? '' : 'none';
-      if(show) n++;
-    });
-    count.textContent = n + ' 件のツール';
-    empty.style.display = n ? 'none' : 'block';
-  }
-  q.addEventListener('input', apply);
-  chips.forEach(function(ch){ ch.addEventListener('click', function(){
-    chips.forEach(function(x){x.classList.remove('on')});
-    ch.classList.add('on'); cat=ch.dataset.cat; apply();
-  });});
-  apply();
-  document.getElementById('ipBtn').addEventListener('click', function(){
-    var el=document.getElementById('ipResult'); el.textContent='確認中…';
-    fetch('https://us-central1-nmlyz-428802.cloudfunctions.net/get_client_ip')
-      .then(function(r){return r.text()})
-      .then(function(t){ el.textContent=t; })
-      .catch(function(){ el.textContent='取得できませんでした'; });
+"use strict";
+var OWNER="nmlyz", MARKER="nmlyz-tool";
+var CACHE_KEY="nmlyz_tools_cache_v1", CACHE_TTL=60*60*1000; /* 1時間はキャッシュ優先 */
+var CAT_LABEL={life:"生活・実用",game:"ゲーム",stream:"配信・Bot",other:"ツール"};
+var ICONS={
+ train:'<rect x="4" y="3" width="16" height="13" rx="3"/><path d="M4 10h16M8 20l2-4m4 4l2-4"/><circle cx="8.5" cy="13.5" r=".6" fill="COLOR"/><circle cx="15.5" cy="13.5" r=".6" fill="COLOR"/>',
+ lock:'<rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6"/>',
+ puzzle:'<circle cx="8" cy="8" r="3.2"/><circle cx="16" cy="8" r="3.2"/><circle cx="8" cy="16" r="3.2"/><circle cx="16" cy="16" r="3.2"/>',
+ watch:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.4"/><path d="M12 3v3.5M12 17.5V21M3 12h3.5M17.5 12H21"/>',
+ comment:'<path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/>',
+ music:'<path d="M9 18V6l10-2v11.5"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/>',
+ tool:'<path d="M14.5 6.5a4 4 0 0 1 5.6 4.3L9 21.9a2.1 2.1 0 0 1-3-3L17.1 7.8a4 4 0 0 1-2.6-1.3z"/><path d="M13 8l3 3"/>'
+};
+/* 取得できない時（オフライン等）の予備。識別子付きリポジトリが正。 */
+var FALLBACK=[
+ {repo:"station-navi",name:"Station Navi",desc:"全国対応のオフライン通勤ナビ。実時刻表ベースで「次に乗るべき電車・ホーム・行き先」を表示。電波がなくても使えます。",cat:"life",tags:["生活・実用","PWA","オフライン"],url:"https://nmlyz.github.io/station-navi/",color:"#5b8cff",icon:"train"},
+ {repo:"id-vault",name:"ID保管庫",desc:"サイトのID・クレカ・メモ・「したいこと」を1か所に集約。データは端末の中だけに暗号化して保存され、外に送信されません。",cat:"life",tags:["生活・実用","暗号化","端末内のみ"],url:"https://nmlyz.github.io/id-vault/",color:"#37c978",icon:"lock"},
+ {repo:"pad-team",name:"パズドラ テンプレ編成",desc:"自分のボックスと人気テンプレを照合して、組める度・不足モンスター・代用候補と自動編成を表示します。",cat:"game",tags:["ゲーム","パズドラ"],url:"https://nmlyz.github.io/pad-team/",color:"#ff7a59",icon:"puzzle"},
+ {repo:"yw1m-editor",name:"妖怪ウォッチ1 セーブエディタ",desc:"妖怪ウォッチ1のセーブデータをブラウザで編集できる Web 版エディタ。会員ランクとハートで機能が開放されます。",cat:"game",tags:["ゲーム","セーブ編集"],url:"https://nmlyz.github.io/yw1m-editor/",color:"#f5c542",icon:"watch"},
+ {repo:"tt_comment",name:"TikTok LIVE コメントビューアー",desc:"TikTok LIVE のコメントをブラウザで流して見られるビューアー。配信者名を指定して開けます。",cat:"stream",tags:["配信","TikTok"],url:"https://nmlyz.github.io/tt_comment/",color:"#e85d9e",icon:"comment"}
+];
+var STATIC_EXTRA=[
+ {repo:null,name:"RoaBot（Discord音楽Bot）",desc:"Discord サーバーで使える音楽 Bot。リンクから自分のサーバーへ招待できます。サポートは Discord サーバーへ。",cat:"stream",tags:["Bot","Discord"],url:"https://discord.com/oauth2/authorize?client_id=1300627133596434462&permissions=8&integration_type=0&scope=bot",color:"#7289da",icon:"music",openLabel:"Botを招待"}
+];
+var grid=document.getElementById('grid'), repoGrid=document.getElementById('repoGrid'),
+    q=document.getElementById('q'), count=document.getElementById('count'),
+    empty=document.getElementById('empty'), chips=[].slice.call(document.querySelectorAll('.chip[data-cat]')),
+    cat='all', tools=null, fetchedAt=0, knownRepos={};
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function iconSvg(t){
+  var color=t.color||"#5b8cff", body=(ICONS[t.icon]||ICONS.tool).split("COLOR").join(color);
+  return '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="'+color+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+body+'</svg>';
+}
+function render(){
+  if(!tools) return;
+  var word=q.value.trim().toLowerCase(), n=0, html="", repos="";
+  tools.forEach(function(t){
+    var okCat = cat==='all' || t.cat===cat;
+    var okWord = !word || (t.name+" "+(t.desc||"")+" "+(t.repo||"")+" "+(t.tags||[]).join(" ")).toLowerCase().indexOf(word)>=0;
+    if(t.repo) repos+='<a class="mini" href="https://github.com/'+OWNER+'/'+esc(t.repo)+'" target="_blank" rel="noopener"><div>'+esc(t.repo)+'<span>GitHub リポジトリ</span></div></a>';
+    if(!(okCat&&okWord)) return; n++;
+    html+='<a class="card" href="'+esc(t.url)+'">'
+      +(t.isNew?'<span class="new-badge">NEW</span>':'')
+      +'<span class="ic" style="background:'+(t.color||"#5b8cff")+'22">'+iconSvg(t)+'</span>'
+      +'<h2>'+esc(t.name)+'</h2><p>'+esc(t.desc||"")+'</p>'
+      +'<div class="tags">'+(t.tags||[]).map(function(x){return '<span class="tag">'+esc(x)+'</span>'}).join("")+'</div>'
+      +'<span class="open">'+esc(t.openLabel||"開く")+' <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>';
   });
+  grid.innerHTML=html; repoGrid.innerHTML=repos;
+  var when = fetchedAt ? (" ・ 一覧の取得："+new Date(fetchedAt).toLocaleString("ja-JP")) : "";
+  count.textContent = n + " 件のツール" + when;
+  empty.style.display = n ? 'none' : 'block';
+}
+function saveCache(list, ts){
+  try{ localStorage.setItem(CACHE_KEY, JSON.stringify({ts:ts, tools:list})); }catch(e){}
+}
+function loadCache(){
+  try{ var c=JSON.parse(localStorage.getItem(CACHE_KEY)||"null"); return (c&&c.tools&&c.tools.length)?c:null; }catch(e){ return null; }
+}
+function catFromTopics(topics){
+  if(topics.indexOf("tool-life")>=0) return "life";
+  if(topics.indexOf("tool-game")>=0) return "game";
+  if(topics.indexOf("tool-stream")>=0) return "stream";
+  return "other";
+}
+function fetchTools(){
+  return fetch("https://api.github.com/users/"+OWNER+"/repos?per_page=100&sort=updated")
+    .then(function(r){ if(!r.ok) throw new Error("repo list "+r.status); return r.json(); })
+    .then(function(repos){
+      var marked=repos.filter(function(x){ return x.name!=="main" && (x.topics||[]).indexOf(MARKER)>=0; });
+      return Promise.all(marked.map(function(x){
+        var base={repo:x.name, name:x.name, desc:x.description||"", cat:catFromTopics(x.topics||[]),
+          tags:[CAT_LABEL[catFromTopics(x.topics||[])]], color:"#5b8cff", icon:"tool",
+          url: x.homepage || (x.has_pages ? "https://"+OWNER+".github.io/"+x.name+"/" : x.html_url),
+          updated:x.updated_at};
+        return fetch("https://raw.githubusercontent.com/"+OWNER+"/"+x.name+"/"+(x.default_branch||"main")+"/tool.json")
+          .then(function(r){ return r.ok ? r.json() : null; })
+          .then(function(j){
+            if(j){ ["name","desc","cat","tags","url","color","icon","openLabel"].forEach(function(k){ if(j[k]) base[k]=j[k]; }); }
+            return base;
+          }).catch(function(){ return base; });
+      }));
+    });
+}
+function applyFetched(list){
+  var prev=knownRepos, now={};
+  list.forEach(function(t){ now[t.repo]=1; if(prev && Object.keys(prev).length && !prev[t.repo]) t.isNew=true; });
+  tools=list.concat(STATIC_EXTRA);
+  fetchedAt=Date.now();
+  saveCache(list, fetchedAt);
+  render();
+}
+function refresh(force){
+  var c=loadCache();
+  if(c && !force){
+    c.tools.forEach(function(t){ knownRepos[t.repo]=1; });
+    tools=c.tools.concat(STATIC_EXTRA); fetchedAt=c.ts; render();
+    if(Date.now()-c.ts < CACHE_TTL) return; /* キャッシュが新しい間は再取得しない */
+  }
+  fetchTools().then(applyFetched).catch(function(){
+    if(!tools){ tools=FALLBACK.concat(STATIC_EXTRA); render(); }
+  });
+}
+q.addEventListener('input', render);
+chips.forEach(function(ch){ ch.addEventListener('click', function(){
+  chips.forEach(function(x){x.classList.remove('on')});
+  ch.classList.add('on'); cat=ch.dataset.cat; render();
+});});
+document.getElementById('refreshBtn').addEventListener('click', function(){
+  count.textContent="更新中…"; refresh(true);
+});
+document.getElementById('ipBtn').addEventListener('click', function(){
+  var el=document.getElementById('ipResult'); el.textContent='確認中…';
+  fetch('https://us-central1-nmlyz-428802.cloudfunctions.net/get_client_ip')
+    .then(function(r){return r.text()})
+    .then(function(t){ el.textContent=t; })
+    .catch(function(){ el.textContent='取得できませんでした'; });
+});
+refresh(false);
 })();
 </script>
 </body>
