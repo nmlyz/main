@@ -73,7 +73,7 @@ footer a:hover{color:var(--text)}
   <div class="logo">n</div>
   <h1>nmlyz Tools</h1>
   <p class="sub">作った Web ツール・アプリのまとめ。<br>カードをタップすると、そのツールへ直リンクで飛べます。新しいツールは自動で追加されます。</p>
-  <span class="ver">Homepage v3.0 ・ 2026-12-02 更新</span>
+  <span class="ver">Homepage v3.1 ・ 2026-12-02 更新</span>
   <div class="links">
     <a class="primary" href="https://github.com/nmlyz" target="_blank" rel="noopener">GitHub プロフィール</a>
     <a href="https://discord.gg/RgvUjpcftP" target="_blank" rel="noopener">Discord サーバー</a>
@@ -109,7 +109,7 @@ footer a:hover{color:var(--text)}
 </section>
 
 <footer>
-  <span>© nmlyz ・ Homepage v3.0</span>
+  <span>© nmlyz ・ Homepage v3.1</span>
   <nav>
     <a href="news.html">お知らせ</a>
     <a href="privacy.html">プライバシーポリシー</a>
@@ -123,6 +123,7 @@ footer a:hover{color:var(--text)}
 (function(){
 "use strict";
 var OWNER="nmlyz", MARKER="nmlyz-tool";
+var EXCLUDE={ "id-vault":1 }; /* ホームページに出さないリポジトリ */
 var CACHE_KEY="nmlyz_tools_cache_v1", CACHE_TTL=60*60*1000; /* 1時間はキャッシュ優先 */
 var CAT_LABEL={life:"生活・実用",game:"ゲーム",stream:"配信・Bot",other:"ツール"};
 var ICONS={
@@ -137,7 +138,6 @@ var ICONS={
 /* 取得できない時（オフライン等）の予備。識別子付きリポジトリが正。 */
 var FALLBACK=[
  {repo:"station-navi",name:"Station Navi",desc:"全国対応のオフライン通勤ナビ。実時刻表ベースで「次に乗るべき電車・ホーム・行き先」を表示。電波がなくても使えます。",cat:"life",tags:["生活・実用","PWA","オフライン"],url:"https://nmlyz.github.io/station-navi/",color:"#5b8cff",icon:"train"},
- {repo:"id-vault",name:"ID保管庫",desc:"サイトのID・クレカ・メモ・「したいこと」を1か所に集約。データは端末の中だけに暗号化して保存され、外に送信されません。",cat:"life",tags:["生活・実用","暗号化","端末内のみ"],url:"https://nmlyz.github.io/id-vault/",color:"#37c978",icon:"lock"},
  {repo:"pad-team",name:"パズドラ テンプレ編成",desc:"自分のボックスと人気テンプレを照合して、組める度・不足モンスター・代用候補と自動編成を表示します。",cat:"game",tags:["ゲーム","パズドラ"],url:"https://nmlyz.github.io/pad-team/",color:"#ff7a59",icon:"puzzle"},
  {repo:"yw1m-editor",name:"妖怪ウォッチ1 セーブエディタ",desc:"妖怪ウォッチ1のセーブデータをブラウザで編集できる Web 版エディタ。会員ランクとハートで機能が開放されます。",cat:"game",tags:["ゲーム","セーブ編集"],url:"https://nmlyz.github.io/yw1m-editor/",color:"#f5c542",icon:"watch"},
  {repo:"tt_comment",name:"TikTok LIVE コメントビューアー",desc:"TikTok LIVE のコメントをブラウザで流して見られるビューアー。配信者名を指定して開けます。",cat:"stream",tags:["配信","TikTok"],url:"https://nmlyz.github.io/tt_comment/",color:"#e85d9e",icon:"comment"}
@@ -191,7 +191,7 @@ function fetchTools(){
   return fetch("https://api.github.com/users/"+OWNER+"/repos?per_page=100&sort=updated")
     .then(function(r){ if(!r.ok) throw new Error("repo list "+r.status); return r.json(); })
     .then(function(repos){
-      var marked=repos.filter(function(x){ return x.name!=="main" && (x.topics||[]).indexOf(MARKER)>=0; });
+      var marked=repos.filter(function(x){ return x.name!=="main" && !EXCLUDE[x.name] && (x.topics||[]).indexOf(MARKER)>=0; });
       return Promise.all(marked.map(function(x){
         var base={repo:x.name, name:x.name, desc:x.description||"", cat:catFromTopics(x.topics||[]),
           tags:[CAT_LABEL[catFromTopics(x.topics||[])]], color:"#5b8cff", icon:"tool",
@@ -217,6 +217,7 @@ function applyFetched(list){
 function refresh(force){
   var c=loadCache();
   if(c && !force){
+    c.tools=c.tools.filter(function(t){ return !EXCLUDE[t.repo]; });
     c.tools.forEach(function(t){ knownRepos[t.repo]=1; });
     tools=c.tools.concat(STATIC_EXTRA); fetchedAt=c.ts; render();
     if(Date.now()-c.ts < CACHE_TTL) return; /* キャッシュが新しい間は再取得しない */

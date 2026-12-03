@@ -36,7 +36,6 @@ icon は train / lock / puzzle / watch / comment / music / tool から選ぶ。
 
 ## 現在の掲載ツール（自動検出）
 - Station Navi https://nmlyz.github.io/station-navi/
-- ID保管庫 https://nmlyz.github.io/id-vault/
 - パズドラ テンプレ編成 https://nmlyz.github.io/pad-team/
 - 妖怪ウォッチ1 セーブエディタ https://nmlyz.github.io/yw1m-editor/
 - TikTok LIVE コメントビューアー https://nmlyz.github.io/tt_comment/
